@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Manager Dashboard - Local Match Fixture System</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flocalmatc1675back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-background font-inter">
+    <!-- Header -->
+    <header class="bg-surface shadow-card border-b border-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Title -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-semibold text-text-primary">Team Manager</h1>
+                            <p class="text-xs text-text-secondary">Dashboard</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="team_manager_dashboard.html" class="text-primary font-medium border-b-2 border-primary pb-1">
+                        Dashboard
+                    </a>
+                    <a href="#fixtures" class="text-text-secondary hover:text-primary transition-standard">
+                        Fixtures
+                    </a>
+                    <a href="live_standings.html" class="text-text-secondary hover:text-primary transition-standard">
+                        Live Standings
+                    </a>
+                </nav>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <button class="relative p-2 text-text-secondary hover:text-primary transition-standard">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM12 2a10 10 0 100 20 10 10 0 000-20z"/>
+                        </svg>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+                    </button>
+
+                    <!-- User Profile -->
+                    <div class="relative">
+                        <button id="userMenuButton" class="flex items-center space-x-3 text-sm focus:outline-none">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                                <span id="headerInitials" class="text-primary font-medium">--</span>
+                            </div>
+                            <div class="hidden md:block text-left">
+                                <p id="headerName" class="text-sm font-medium text-text-primary">&nbsp;</p>
+                                <p class="text-xs text-text-secondary">Team Manager</p>
+                            </div>
+                            <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-surface rounded-lg shadow-modal border border-border py-1 z-50">
+                            <div class="border-t border-border my-1"></div>
+                            <a id="signOutLink" href="javascript:void(0)" class="block px-4 py-2 text-sm text-error hover:bg-error-50 transition-standard">
+                                Sign Out
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" class="md:hidden p-2 text-text-secondary hover:text-primary transition-standard">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="hidden md:hidden border-t border-border py-4">
+                <div class="space-y-2">
+                    <a href="team_manager_dashboard.html" class="block px-3 py-2 text-primary font-medium bg-primary-50 rounded-lg">
+                        Dashboard
+                    </a>
+                    <a href="#fixtures" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">
+                        Fixtures
+                    </a>
+                    <a href="live_standings.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">
+                        Live Standings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-text-primary">Welcome back, <span id="welcomeName">Manager</span>!</h2>
+                    <p class="text-text-secondary mt-1">Manage your team and track performance</p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+                    <div class="flex items-center text-sm text-text-secondary">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Last updated: Dec 22, 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Overview Card -->
+        <section class="mb-8">
+            <div class="bg-surface rounded-xl shadow-card border border-border overflow-hidden">
+                <!-- Card Header -->
+                <div class="bg-gradient-to-r from-primary to-primary-600 px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 id="teamName" class="text-xl font-bold text-white">Loading team...</h3>
+                                <p id="teamMeta" class="text-primary-100">&nbsp;</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div id="leaguePosition" class="text-2xl font-bold text-white">-</div>
+                            <div class="text-primary-100 text-sm">League Position</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Content -->
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <!-- Matches Played -->
+                        <div class="text-center">
+                            <div id="statPlayed" class="text-2xl font-bold text-text-primary mb-1">-</div>
+                            <div class="text-sm text-text-secondary">Matches Played</div>
+                        </div>
+
+                        <!-- Wins -->
+                        <div class="text-center">
+                            <div id="statWon" class="text-2xl font-bold text-success mb-1">-</div>
+                            <div class="text-sm text-text-secondary">Wins</div>
+                        </div>
+
+                        <!-- Draws -->
+                        <div class="text-center">
+                            <div id="statDrawn" class="text-2xl font-bold text-warning mb-1">-</div>
+                            <div class="text-sm text-text-secondary">Draws</div>
+                        </div>
+
+                        <!-- Losses -->
+                        <div class="text-center">
+                            <div id="statLost" class="text-2xl font-bold text-error mb-1">-</div>
+                            <div class="text-sm text-text-secondary">Losses</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Stats -->
+                    <div class="mt-6 pt-6 border-t border-border">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="flex items-center justify-between p-3 bg-primary-50 rounded-lg">
+                                <div>
+                                    <div class="text-sm text-text-secondary">Points</div>
+                                    <div id="statPoints" class="text-lg font-semibold text-primary">-</div>
+                                </div>
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-success-50 rounded-lg">
+                                <div>
+                                    <div class="text-sm text-text-secondary">Goals For</div>
+                                    <div id="statGF" class="text-lg font-semibold text-success">-</div>
+                                </div>
+                                <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-warning-50 rounded-lg">
+                                <div>
+                                    <div class="text-sm text-text-secondary">Goals Against</div>
+                                    <div id="statGA" class="text-lg font-semibold text-warning">-</div>
+                                </div>
+                                <div class="w-8 h-8 bg-warning rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fixtures Section -->
+        <section id="fixtures">
+            <div class="bg-surface rounded-xl shadow-card border border-border">
+                <!-- Section Header -->
+                <div class="px-6 py-4 border-b border-border">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold text-text-primary">Match Schedule</h3>
+                            <p class="text-sm text-text-secondary mt-1">View and track your team's fixtures</p>
+                        </div>
+
+                        <!-- Filter Controls -->
+                        <div class="mt-4 sm:mt-0 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+                            <!-- Search -->
+                            <div class="relative">
+                                <input type="text" id="searchFixtures" placeholder="Search opponents..." class="w-full sm:w-48 pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard text-sm" />
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Filter Dropdown -->
+                            <select id="fixtureFilter" class="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard text-sm bg-surface">
+                                <option value="all">All Matches</option>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="completed">Completed</option>
+                                <option value="home">Home Games</option>
+                                <option value="away">Away Games</option>
+                            </select>
+
+                            <!-- Reset Button -->
+                            <button id="resetFilters" class="px-3 py-2 text-text-secondary hover:text-primary border border-border rounded-lg hover:bg-primary-50 transition-standard text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fixtures Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-primary-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Date & Time</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Match</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Venue</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Referee</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fixturesTableBody" class="bg-surface divide-y divide-border">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card View (Hidden on Desktop) -->
+                <div id="mobileFixtures" class="md:hidden divide-y divide-border"></div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden p-8 text-center">
+                    <svg class="w-12 h-12 text-text-secondary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    <h3 class="text-lg font-medium text-text-primary mb-2">No matches found</h3>
+                    <p class="text-text-secondary">Try adjusting your search or filter criteria</p>
+                </div>
+
+                <!-- Pagination -->
+                <div class="px-6 py-4 border-t border-border">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-text-secondary">
+                            Showing <span class="font-medium">1</span> to <span class="font-medium">4</span> of <span class="font-medium">12</span> matches
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1 text-sm text-text-secondary hover:text-primary border border-border rounded hover:bg-primary-50 transition-standard disabled:opacity-50" disabled>
+                                Previous
+                            </button>
+                            <button class="px-3 py-1 text-sm bg-primary text-white rounded">
+                                1
+                            </button>
+                            <button class="px-3 py-1 text-sm text-text-secondary hover:text-primary border border-border rounded hover:bg-primary-50 transition-standard">
+                                2
+                            </button>
+                            <button class="px-3 py-1 text-sm text-text-secondary hover:text-primary border border-border rounded hover:bg-primary-50 transition-standard">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+
+    <!-- JavaScript -->
+<script src="../js/team_manager_dashboard.js"></script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixture Management - Local Match Fixture System</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flocalmatc1675back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-background font-inter">
+    <!-- Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Title -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-semibold text-text-primary">Fixture Management</h1>
+                            <p class="text-xs text-text-secondary">Tournament Scheduling System</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="admin_dashboard.html" class="text-text-secondary hover:text-primary transition-standard">
+                        Dashboard
+                    </a>
+                    
+                    <a href="fixture_management.html" class="text-primary font-medium">
+                        Fixtures
+                    </a>
+                    
+                    <a href="live_standings.html" class="text-text-secondary hover:text-primary transition-standard">
+                        Live Standings
+                    </a>
+                </nav>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden sm:flex items-center space-x-3">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-text-primary">Admin User</p>
+                            <p class="text-xs text-text-secondary">Tournament Administrator</p>
+                        </div>
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="text-text-secondary hover:text-error transition-standard">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-text-primary">Tournament Fixtures</h2>
+                    <p class="mt-1 text-text-secondary">Manage match schedules and automated fixture generation</p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+                    <button id="generateFixturesBtn" class="bg-primary hover:bg-primary-600 text-white px-4 py-2 rounded-lg font-medium transition-standard flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                        <span>Generate Fixtures</span>
+                    </button>
+                    <button id="exportFixturesBtn" class="bg-surface border border-border hover:bg-primary-50 text-text-primary px-4 py-2 rounded-lg font-medium transition-standard flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span>Export</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-surface rounded-lg p-6 border border-border">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Total Fixtures</p>
+                        <p id="totalFixtures" class="text-2xl font-bold text-text-primary">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-surface rounded-lg p-6 border border-border">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-success-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Completed</p>
+                        <p id="completedFixtures" class="text-2xl font-bold text-text-primary">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-surface rounded-lg p-6 border border-border">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-warning-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Upcoming</p>
+                        <p id="upcomingFixtures" class="text-2xl font-bold text-text-primary">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-surface rounded-lg p-6 border border-border">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-accent-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-text-secondary">Venues Used</p>
+                        <p id="venuesUsed" class="text-2xl font-bold text-text-primary">6</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters and Controls -->
+        <div class="bg-surface rounded-lg border border-border p-6 mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                <!-- Search and Filters -->
+                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                    <!-- Search -->
+                    <div class="relative">
+                        <input type="text" id="searchFixtures" placeholder="Search teams, venues..." class="pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary w-full sm:w-64" />
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Date Range -->
+                    <div class="flex space-x-2">
+                        <input type="date" id="startDate" class="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" />
+                        <input type="date" id="endDate" class="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" />
+                    </div>
+
+                    <!-- Status Filter -->
+                    <select id="statusFilter" class="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary">
+                        <option value>All Status</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center space-x-3">
+                    <button id="clearFiltersBtn" class="text-text-secondary hover:text-primary transition-standard flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                        <span>Clear</span>
+                    </button>
+                    <span id="resultsCount" class="text-sm text-text-secondary">Showing 42 fixtures</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixtures Table -->
+        <div class="bg-surface rounded-lg border border-border overflow-hidden">
+            <!-- Table Header -->
+            <div class="px-6 py-4 border-b border-border bg-primary-50">
+                <h3 class="text-lg font-semibold text-text-primary">Match Fixtures</h3>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden lg:block overflow-x-auto">
+                <table class="min-w-full divide-y divide-border">
+                    <thead class="bg-primary-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-primary-100 transition-standard" onclick="sortTable('date')">
+                                <div class="flex items-center space-x-1">
+                                    <span>Date & Time</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Home Team</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Away Team</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-primary-100 transition-standard" onclick="sortTable('venue')">
+                                <div class="flex items-center space-x-1">
+                                    <span>Venue</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Referee</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fixturesTableBody" class="bg-surface divide-y divide-border">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div id="fixturesCards" class="lg:hidden divide-y divide-border">
+                <!-- Cards will be populated by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden p-12 text-center">
+                <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-text-primary mb-2">No fixtures found</h3>
+                <p class="text-text-secondary mb-4">Generate fixtures or adjust your filters to see matches.</p>
+                <button onclick="document.getElementById('generateFixturesBtn').click()" class="bg-primary hover:bg-primary-600 text-white px-4 py-2 rounded-lg font-medium transition-standard">
+                    Generate Fixtures
+                </button>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-6 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-sm text-text-secondary">Show</span>
+                <select id="itemsPerPage" class="px-3 py-1 border border-border rounded focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary">
+                    <option value="10">10</option>
+                    <option value="25" selected>25</option>
+                    <option value="50">50</option>
+                </select>
+                <span class="text-sm text-text-secondary">per page</span>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <button id="prevPage" class="px-3 py-1 border border-border rounded hover:bg-primary-50 transition-standard disabled:opacity-50 disabled:cursor-not-allowed">
+                    Previous
+                </button>
+                <div id="pageNumbers" class="flex items-center space-x-1">
+                    <!-- Page numbers will be populated by JavaScript -->
+                </div>
+                <button id="nextPage" class="px-3 py-1 border border-border rounded hover:bg-primary-50 transition-standard disabled:opacity-50 disabled:cursor-not-allowed">
+                    Next
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Generate Fixtures Modal -->
+    <div id="generateModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-surface rounded-lg max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-text-primary">Generate Fixtures</h3>
+                <button onclick="closeGenerateModal()" class="text-text-secondary hover:text-text-primary transition-standard">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Tournament Format</label>
+                    <select id="tournamentFormat" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary">
+                        <option value="round-robin">Round Robin (Home & Away)</option>
+                        <option value="single-round">Single Round Robin</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Start Date</label>
+                    <input type="date" id="tournamentStartDate" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Match Days</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" value="saturday" checked class="mr-2 text-primary focus:ring-primary border-border rounded" />
+                            <span class="text-sm text-text-primary">Saturday</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="sunday" checked class="mr-2 text-primary focus:ring-primary border-border rounded" />
+                            <span class="text-sm text-text-primary">Sunday</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Time Slots</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" value="09:00" checked class="mr-2 text-primary focus:ring-primary border-border rounded" />
+                            <span class="text-sm text-text-primary">09:00 AM</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="11:00" checked class="mr-2 text-primary focus:ring-primary border-border rounded" />
+                            <span class="text-sm text-text-primary">11:00 AM</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="14:00" checked class="mr-2 text-primary focus:ring-primary border-border rounded" />
+                            <span class="text-sm text-text-primary">02:00 PM</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" value="16:00" checked class="mr-2 text-primary focus:ring-primary border-border rounded" />
+                            <span class="text-sm text-text-primary">04:00 PM</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-3 mt-6">
+                <button onclick="closeGenerateModal()" class="px-4 py-2 border border-border rounded-lg hover:bg-primary-50 transition-standard text-text-primary">
+                    Cancel
+                </button>
+                <button onclick="generateFixtures()" class="px-4 py-2 bg-primary hover:bg-primary-600 text-white rounded-lg transition-standard">
+                    Generate Fixtures
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Fixture Modal -->
+    <div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-surface rounded-lg max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-text-primary">Edit Fixture</h3>
+                <button onclick="closeEditModal()" class="text-text-secondary hover:text-text-primary transition-standard">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editFixtureForm" class="space-y-4">
+                <input type="hidden" id="editFixtureId" />
+                
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Date</label>
+                    <input type="date" id="editDate" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" required />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Time</label>
+                    <input type="time" id="editTime" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" required />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Venue</label>
+                    <select id="editVenue" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" required>
+                        <option value>Select Venue</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Referee</label>
+                    <select id="editReferee" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" required>
+                        <option value>Select Referee</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Status</label>
+                    <select id="editStatus" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" required>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end space-x-3 mt-6">
+                    <button type="button" onclick="closeEditModal()" class="px-4 py-2 border border-border rounded-lg hover:bg-primary-50 transition-standard text-text-primary">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary-600 text-white rounded-lg transition-standard">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+<script src="../js/fixture_management.js"></script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

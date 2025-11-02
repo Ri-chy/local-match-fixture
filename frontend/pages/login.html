@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Local Match Fixture System</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flocalmatc1675back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 to-accent-100 font-inter">
+
+    <!-- Header -->
+    <header class="relative bg-surface shadow-card border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="inline-flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-text-primary">Local Match Fixture</h1>
+                                <p class="text-xs text-text-secondary">Tournament Management System</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="login.html" class="text-primary font-medium">Login</a>
+                    <a href="team_registration.html" class="text-text-secondary hover:text-primary transition-standard">Register Team</a>
+                    <a href="referee_registration.html" class="text-text-secondary hover:text-primary transition-standard">Register Referee</a>
+                    <a href="live_standings.html" class="text-text-secondary hover:text-primary transition-standard">Live Standings</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuButton" class="text-text-secondary hover:text-primary p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-border">
+            <div class="px-4 py-2 space-y-1">
+                <a href="login.html" class="block px-3 py-2 text-primary font-medium bg-primary-50 rounded-lg">Login</a>
+                <a href="team_registration.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">Register Team</a>
+                <a href="referee_registration.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">Register Referee</a>
+                <a href="live_standings.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">Live Standings</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="relative min-h-screen flex items-center justify-center px-4 py-8">
+        <!-- Login Card -->
+        <div class="w-full max-w-md">
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <!-- Logo -->
+
+                <h1 class="text-3xl font-bold text-text-primary mb-2">Welcome Back</h1>
+                <p class="text-text-secondary">Sign in to manage your tournament</p>
+            </div>
+
+            <!-- Login Form Card -->
+            <div class="bg-surface rounded-2xl shadow-modal p-8 border border-border">
+                <form id="loginForm" class="space-y-6">
+                    <!-- Email Field -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-text-primary mb-2">
+                            Email Address
+                        </label>
+                        <div class="relative">
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="Enter your email" required />
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                <svg class="w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="emailError" class="hidden mt-1 text-sm text-error">
+                            Please enter a valid email address
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-text-primary mb-2">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="Enter your password" required />
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 flex items-center pr-3 text-text-secondary hover:text-text-primary transition-standard">
+                                <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="passwordError" class="hidden mt-1 text-sm text-error">
+                            Password must be at least 6 characters long
+                        </div>
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div>
+                        <label for="role" class="block text-sm font-medium text-text-primary mb-2">
+                            Select Role
+                        </label>
+                        <select id="role" name="role" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" required>
+                            <option value>Choose your role</option>
+                            <option value="admin">Tournament Admin</option>
+                            <option value="team_manager">Team Manager</option>
+                            <option value="referee">Referee</option>
+                        </select>
+                        <div id="roleError" class="hidden mt-1 text-sm text-error">
+                            Please select your role
+                        </div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="remember" name="remember" type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                            <label for="remember" class="ml-2 block text-sm text-text-secondary">
+                                Remember me
+                            </label>
+                        </div>
+                        <a href="javascript:void(0)" class="text-sm text-primary hover:text-primary-600 transition-standard">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" id="loginButton" class="w-full bg-primary hover:bg-primary-600 text-white font-semibold py-3 px-4 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="loginText">Sign In</span>
+                        <span id="loginLoader" class="hidden">
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+                            </svg>
+                            Signing in...
+                        </span>
+                    </button>
+
+                    <!-- Error Message -->
+                    <div id="loginError" class="hidden p-3 bg-error-50 border border-error-200 rounded-lg">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-error mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                            </svg>
+                            <span id="loginErrorText" class="text-sm text-error-700"></span>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Register Link -->
+                <div class="mt-6 pt-6 border-t border-border text-center">
+                    <p class="text-text-secondary text-sm mb-3">
+                        New team looking to join the tournament?
+                    </p>
+                    <a href="team_registration.html" class="inline-flex items-center text-primary hover:text-primary-600 font-medium transition-standard">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                        Register New Team
+                    </a>
+                    <div class="mt-3 text-sm">
+                        <a href="referee_registration.html" class="text-accent hover:text-accent-600 transition-standard">Register as Referee</a>
+                    </div>
+                </div>
+            </div>
+
+            
+            
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+<script src="../js/login.js"></script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html> 

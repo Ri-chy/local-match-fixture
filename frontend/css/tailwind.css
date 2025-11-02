@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #2D5A3D; /* Deep forest green */
+  --color-primary-50: #F0F9F4; /* Very light green */
+  --color-primary-100: #DCF2E4; /* Light green */
+  --color-primary-200: #BBE5C9; /* Lighter green */
+  --color-primary-300: #86D4A3; /* Medium light green */
+  --color-primary-400: #4ABA6F; /* Medium green */
+  --color-primary-500: #2D5A3D; /* Primary green */
+  --color-primary-600: #1F4A2E; /* Darker green */
+  --color-primary-700: #1A3D26; /* Dark green */
+  --color-primary-800: #163020; /* Very dark green */
+  --color-primary-900: #0F1F15; /* Darkest green */
+
+  /* Secondary Colors */
+  --color-secondary: #4A7C59; /* Balanced mid-tone green */
+  --color-secondary-50: #F2F7F4; /* Very light secondary */
+  --color-secondary-100: #E6F0E9; /* Light secondary */
+  --color-secondary-200: #CCE1D2; /* Lighter secondary */
+  --color-secondary-300: #A6C9B4; /* Medium light secondary */
+  --color-secondary-400: #75A286; /* Medium secondary */
+  --color-secondary-500: #4A7C59; /* Secondary green */
+  --color-secondary-600: #3D6647; /* Darker secondary */
+  --color-secondary-700: #325238; /* Dark secondary */
+  --color-secondary-800: #28422C; /* Very dark secondary */
+  --color-secondary-900: #1E2F21; /* Darkest secondary */
+
+  /* Accent Colors */
+  --color-accent: #7BA05B; /* Lighter green for interactive elements */
+  --color-accent-50: #F5F8F2; /* Very light accent */
+  --color-accent-100: #EBF1E5; /* Light accent */
+  --color-accent-200: #D7E3CB; /* Lighter accent */
+  --color-accent-300: #B8CCA1; /* Medium light accent */
+  --color-accent-400: #9BB67E; /* Medium accent */
+  --color-accent-500: #7BA05B; /* Accent green */
+  --color-accent-600: #658549; /* Darker accent */
+  --color-accent-700: #526B3C; /* Dark accent */
+  --color-accent-800: #425630; /* Very dark accent */
+  --color-accent-900: #334025; /* Darkest accent */
+
+  /* Background Colors */
+  --color-background: #FAFBFA; /* Warm off-white */
+  --color-surface: #FFFFFF; /* Pure white */
+
+  /* Text Colors */
+  --color-text-primary: #1A1A1A; /* Near-black */
+  --color-text-secondary: #6B7280; /* Neutral gray */
+
+  /* Status Colors */
+  --color-success: #059669; /* Vibrant green */
+  --color-success-50: #ECFDF5; /* Very light success */
+  --color-success-100: #D1FAE5; /* Light success */
+  --color-success-200: #A7F3D0; /* Lighter success */
+  --color-success-300: #6EE7B7; /* Medium light success */
+  --color-success-400: #34D399; /* Medium success */
+  --color-success-500: #059669; /* Success green */
+  --color-success-600: #047857; /* Darker success */
+  --color-success-700: #065F46; /* Dark success */
+  --color-success-800: #064E3B; /* Very dark success */
+  --color-success-900: #022C22; /* Darkest success */
+
+  --color-warning: #D97706; /* Warm orange */
+  --color-warning-50: #FFFBEB; /* Very light warning */
+  --color-warning-100: #FEF3C7; /* Light warning */
+  --color-warning-200: #FDE68A; /* Lighter warning */
+  --color-warning-300: #FCD34D; /* Medium light warning */
+  --color-warning-400: #FBBF24; /* Medium warning */
+  --color-warning-500: #D97706; /* Warning orange */
+  --color-warning-600: #B45309; /* Darker warning */
+  --color-warning-700: #92400E; /* Dark warning */
+  --color-warning-800: #78350F; /* Very dark warning */
+  --color-warning-900: #451A03; /* Darkest warning */
+
+  --color-error: #DC2626; /* Clear red */
+  --color-error-50: #FEF2F2; /* Very light error */
+  --color-error-100: #FEE2E2; /* Light error */
+  --color-error-200: #FECACA; /* Lighter error */
+  --color-error-300: #FCA5A5; /* Medium light error */
+  --color-error-400: #F87171; /* Medium error */
+  --color-error-500: #DC2626; /* Error red */
+  --color-error-600: #B91C1C; /* Darker error */
+  --color-error-700: #991B1B; /* Dark error */
+  --color-error-800: #7F1D1D; /* Very dark error */
+  --color-error-900: #450A0A; /* Darkest error */
+
+  /* Border Colors */
+  --color-border: #E5E7EB; /* Light gray border */
+  --color-border-focus: #2D5A3D; /* Primary color for focus states */
+
+  /* Shadow Colors */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Transitions */
+.transition-micro {
+  transition: all 150ms ease-out;
+}
+
+.transition-standard {
+  transition: all 200ms ease-out;
+}
+
+.transition-layout {
+  transition: all 300ms ease-out;
+}
+
+/* Custom Components */
+.card-elevation {
+  box-shadow: var(--shadow-sm);
+}
+
+.modal-elevation {
+  box-shadow: var(--shadow-md);
+}
+
+.floating-elevation {
+  box-shadow: var(--shadow-lg);
+}

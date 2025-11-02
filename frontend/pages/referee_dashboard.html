@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Referee Dashboard - Local Match Fixture System</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flocalmatc1675back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-background font-inter">
+    <!-- Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Title -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-text-primary">Referee Dashboard</h1>
+                            <p class="text-sm text-text-secondary">Match Official Portal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="referee_dashboard.html" class="text-primary font-medium">Dashboard</a>
+                    <a href="fixture_management.html" class="text-text-secondary hover:text-primary transition-standard">Fixtures</a>
+                    <a href="match_results_entry.html" class="text-text-secondary hover:text-primary transition-standard">Results</a>
+                    <a href="live_standings.html" class="text-text-secondary hover:text-primary transition-standard">Live Standings</a>
+                </nav>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden sm:flex items-center space-x-3">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-text-primary" id="headerUserName">&nbsp;</p>
+                            <p class="text-xs text-text-secondary" id="headerUserRole">&nbsp;</p>
+                        </div>
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="text-text-secondary hover:text-error transition-standard" title="Logout">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8" id="summaryCards">
+            <!-- Total Assignments -->
+            <div class="bg-surface rounded-lg p-6 border border-border card-elevation">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary">Total Assignments</p>
+                        <p class="text-2xl font-bold text-text-primary" id="totalAssignments">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Matches -->
+            <div class="bg-surface rounded-lg p-6 border border-border card-elevation">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary">Completed</p>
+                        <p class="text-2xl font-bold text-success" id="completedCount">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-success" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Matches -->
+            <div class="bg-surface rounded-lg p-6 border border-border card-elevation">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary">Upcoming</p>
+                        <p class="text-2xl font-bold text-warning" id="upcomingCount">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fairness Score -->
+            <div class="bg-surface rounded-lg p-6 border border-border card-elevation">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary">Fairness Score</p>
+                        <p class="text-2xl font-bold text-accent" id="fairnessScore">-</p>
+                    </div>
+                    <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Availability Controls -->
+        <div class="bg-surface rounded-lg border border-border card-elevation mb-8">
+            <div class="p-6 border-b border-border">
+                <h2 class="text-lg font-semibold text-text-primary flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+                    </svg>
+                    Availability Management
+                </h2>
+                <p class="text-sm text-text-secondary mt-1">Update your availability for upcoming matches</p>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Date Range -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Available From</label>
+                        <input type="date" id="availableFrom" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard" value="2025-01-15" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Available Until</label>
+                        <input type="date" id="availableUntil" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard" value="2025-03-30" />
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="updateAvailability()" class="w-full bg-primary hover:bg-primary-600 text-white font-medium py-2 px-4 rounded-lg transition-standard">
+                            Update Availability
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Conflict Notifications -->
+                <div id="conflictNotification" class="hidden mt-4 p-3 bg-warning-50 border border-warning-200 rounded-lg">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-warning mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                        <span class="text-sm text-warning-700">Potential scheduling conflicts detected. Please review your assignments.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Match Assignments -->
+        <div class="bg-surface rounded-lg border border-border card-elevation">
+            <div class="p-6 border-b border-border">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h2 class="text-lg font-semibold text-text-primary">Match Assignments</h2>
+                        <p class="text-sm text-text-secondary mt-1">Your assigned matches and their current status</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+                        <!-- Filter -->
+                        <select id="statusFilter" class="px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard text-sm" onchange="filterMatches()">
+                            <option value="all">All Matches</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending Results</option>
+                        </select>
+                        <!-- Refresh -->
+                        <button onclick="refreshAssignments()" class="p-2 text-text-secondary hover:text-primary transition-standard" title="Refresh assignments">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-primary-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Match</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Date & Time</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Venue</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matchesTableBody" class="bg-surface divide-y divide-border">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="md:hidden divide-y divide-border" id="mobileMatchCards"></div>
+        </div>
+    </main>
+
+    <!-- Results Entry Modal -->
+    <div id="resultsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-surface rounded-lg max-w-md w-full modal-elevation">
+            <div class="p-6 border-b border-border">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-text-primary">Enter Match Results</h3>
+                    <button onclick="closeResultsModal()" class="text-text-secondary hover:text-text-primary transition-standard">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <form id="resultsForm" class="p-6 space-y-4">
+                <div id="matchInfo" class="p-3 bg-primary-50 rounded-lg">
+                    <p class="font-medium text-text-primary">Tigers FC vs Wolves United</p>
+                    <p class="text-sm text-text-secondary">Jan 18, 2025 - 4:00 PM</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Home Team Score</label>
+                        <input type="number" id="homeScore" min="0" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard" placeholder="0" required />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Away Team Score</label>
+                        <input type="number" id="awayScore" min="0" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard" placeholder="0" required />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Match Notes (Optional)</label>
+                    <textarea id="matchNotes" rows="3" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard" placeholder="Any additional notes about the match..."></textarea>
+                </div>
+
+                <div class="flex items-center space-x-3 pt-4">
+                    <button type="button" onclick="closeResultsModal()" class="flex-1 px-4 py-2 border border-border text-text-secondary hover:bg-primary-50 rounded-lg transition-standard">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-primary hover:bg-primary-600 text-white font-medium py-2 px-4 rounded-lg transition-standard">
+                        Submit Results
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+<script src="../js/referee_dashboard.js"></script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

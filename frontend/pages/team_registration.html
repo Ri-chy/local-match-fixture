@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Registration - Local Match Fixture System</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flocalmatc1675back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 to-accent-100 font-inter">
+
+
+    <!-- Header -->
+    <header class="relative bg-surface shadow-card border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="inline-flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold text-text-primary">Local Match Fixture</h1>
+                                <p class="text-xs text-text-secondary">Tournament Management System</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="login.html" class="text-text-secondary hover:text-primary transition-standard">Login</a>
+                    <a href="team_registration.html" class="text-primary font-medium">Register Team</a>
+                    <a href="referee_registration.html" class="text-text-secondary hover:text-primary transition-standard">Register Referee</a>
+                    <a href="live_standings.html" class="text-text-secondary hover:text-primary transition-standard">Live Standings</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuButton" class="text-text-secondary hover:text-primary p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-border">
+            <div class="px-4 py-2 space-y-1">
+                <a href="login.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">Login</a>
+                <a href="team_registration.html" class="block px-3 py-2 text-primary font-medium bg-primary-50 rounded-lg">Register Team</a>
+                <a href="referee_registration.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">Register Referee</a>
+                <a href="live_standings.html" class="block px-3 py-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-standard">Live Standings</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-4">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-text-primary mb-2">Team Registration</h1>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex items-center justify-center space-x-4">
+                <div class="flex items-center">
+                    <div id="step1Indicator" class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-semibold">1</div>
+                    <span class="ml-2 text-sm font-medium text-text-primary">Team Details</span>
+                </div>
+                <div class="w-12 h-0.5 bg-border"></div>
+                <div class="flex items-center">
+                    <div id="step2Indicator" class="w-8 h-8 bg-border text-text-secondary rounded-full flex items-center justify-center text-sm font-semibold">2</div>
+                    <span class="ml-2 text-sm font-medium text-text-secondary">Availability</span>
+                </div>
+                <div class="w-12 h-0.5 bg-border"></div>
+                <div class="flex items-center">
+                    <div id="step3Indicator" class="w-8 h-8 bg-border text-text-secondary rounded-full flex items-center justify-center text-sm font-semibold">3</div>
+                    <span class="ml-2 text-sm font-medium text-text-secondary">Preferences</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="bg-surface rounded-2xl shadow-modal border border-border overflow-hidden">
+            <form id="registrationForm" class="space-y-8">
+                <!-- Step 1: Team Details -->
+                <div id="step1" class="p-8">
+                    <div class="flex items-center mb-6">
+                        <svg class="w-6 h-6 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <h2 class="text-xl font-semibold text-text-primary">Team Information</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Team Name -->
+                        <div class="md:col-span-2">
+                            <label for="teamName" class="block text-sm font-medium text-text-primary mb-2">
+                                Team Name <span class="text-error">*</span>
+                            </label>
+                            <input type="text" id="teamName" name="teamName" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="Enter your team name" required />
+                            <div id="teamNameError" class="hidden mt-1 text-sm text-error"></div>
+                            <div id="teamNameSuccess" class="hidden mt-1 text-sm text-success flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                Team name is available
+                            </div>
+                        </div>
+
+                        <!-- Manager Name -->
+                        <div>
+                            <label for="managerName" class="block text-sm font-medium text-text-primary mb-2">
+                                Manager Name <span class="text-error">*</span>
+                            </label>
+                            <input type="text" id="managerName" name="managerName" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="Enter manager's full name" required />
+                            <div id="managerNameError" class="hidden mt-1 text-sm text-error"></div>
+                        </div>
+
+                        <!-- Contact Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-text-primary mb-2">
+                                Contact Email <span class="text-error">*</span>
+                            </label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="manager@team.com" required />
+                            <div id="emailError" class="hidden mt-1 text-sm text-error"></div>
+                        </div>
+
+                        <!-- Account Password -->
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-text-primary mb-2">
+                                Account Password <span class="text-error">*</span>
+                            </label>
+                            <input type="password" id="password" name="password" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="Create a secure password" required />
+                            <div id="passwordError" class="hidden mt-1 text-sm text-error"></div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-text-primary mb-2">
+                                Confirm Password <span class="text-error">*</span>
+                            </label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="Re-enter your password" required />
+                            <div id="confirmPasswordError" class="hidden mt-1 text-sm text-error"></div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-text-primary mb-2">
+                                Phone Number <span class="text-error">*</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary" placeholder="(555) 123-4567" required />
+                            <div id="phoneError" class="hidden mt-1 text-sm text-error"></div>
+                        </div>
+
+                        <!-- Team Size -->
+                        <div>
+                            <label for="teamSize" class="block text-sm font-medium text-text-primary mb-2">
+                                Squad Size <span class="text-error">*</span>
+                            </label>
+                            <select id="teamSize" name="teamSize" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary" required>
+                                <option value>Select squad size</option>
+                                <option value="11-15">11-15 players</option>
+                                <option value="16-20">16-20 players</option>
+                                <option value="21-25">21-25 players</option>
+                                <option value="26+">26+ players</option>
+                            </select>
+                            <div id="teamSizeError" class="hidden mt-1 text-sm text-error"></div>
+                        </div>
+                    </div>
+
+                    <!-- Continue Button -->
+                    <div class="flex justify-end mt-8">
+                        <button type="button" id="continueStep1" class="bg-primary hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            Continue to Availability
+                            <svg class="w-4 h-4 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Availability Preferences -->
+                <div id="step2" class="hidden p-8 border-t border-border">
+                    <div class="flex items-center mb-6">
+                        <svg class="w-6 h-6 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <h2 class="text-xl font-semibold text-text-primary">Availability Preferences</h2>
+                    </div>
+
+                    <!-- Preferred Playing Times -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-text-primary mb-3">
+                            Preferred Playing Times <span class="text-error">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="playingTimes" value="morning" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-3 text-sm text-text-primary">Morning (8:00 AM - 12:00 PM)</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="playingTimes" value="afternoon" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-3 text-sm text-text-primary">Afternoon (12:00 PM - 5:00 PM)</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="playingTimes" value="evening" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-3 text-sm text-text-primary">Evening (5:00 PM - 9:00 PM)</span>
+                            </label>
+                        </div>
+                        <div id="playingTimesError" class="hidden mt-2 text-sm text-error"></div>
+                    </div>
+
+                    <!-- Available Days -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-text-primary mb-3">
+                            Available Days <span class="text-error">*</span>
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="availableDays" value="monday" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-2 text-sm text-text-primary">Mon</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="availableDays" value="tuesday" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-2 text-sm text-text-primary">Tue</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="availableDays" value="wednesday" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-2 text-sm text-text-primary">Wed</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="availableDays" value="thursday" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-2 text-sm text-text-primary">Thu</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="availableDays" value="friday" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-2 text-sm text-text-primary">Fri</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="availableDays" value="saturday" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-2 text-sm text-text-primary">Sat</span>
+                            </label>
+                            <label class="flex items-center p-3 border border-border rounded-lg hover:bg-primary-50 cursor-pointer transition-standard">
+                                <input type="checkbox" name="availableDays" value="sunday" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-2 text-sm text-text-primary">Sun</span>
+                            </label>
+                        </div>
+                        <div id="availableDaysError" class="hidden mt-2 text-sm text-error"></div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between mt-8">
+                        <button type="button" id="backStep2" class="bg-border hover:bg-text-secondary text-text-primary font-semibold py-3 px-6 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-text-secondary focus:ring-offset-2">
+                            <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                            Back to Team Details
+                        </button>
+                        <button type="button" id="continueStep2" class="bg-primary hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            Continue to Preferences
+                            <svg class="w-4 h-4 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Venue and Special Requirements -->
+                <div id="step3" class="hidden p-8 border-t border-border">
+                    <div class="flex items-center mb-6">
+                        <svg class="w-6 h-6 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <h2 class="text-xl font-semibold text-text-primary">Venue Preferences & Requirements</h2>
+                    </div>
+
+                    <!-- Venue Preferences -->
+                    <div class="mb-6">
+                        <label for="venuePreference" class="block text-sm font-medium text-text-primary mb-2">
+                            Preferred Venue Location
+                        </label>
+                        <select id="venuePreference" name="venuePreference" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary">
+                            <option value>No preference</option>
+                            <option value="north">North District</option>
+                            <option value="south">South District</option>
+                            <option value="east">East District</option>
+                            <option value="west">West District</option>
+                            <option value="central">Central District</option>
+                        </select>
+                    </div>
+
+                    <!-- Special Requirements -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-text-primary mb-3">
+                            Special Requirements
+                        </label>
+                        <div class="space-y-3">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="requirements" value="parking" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-3 text-sm text-text-primary">Adequate parking facilities</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="requirements" value="changing_rooms" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-3 text-sm text-text-primary">Changing room facilities</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="requirements" value="refreshments" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-3 text-sm text-text-primary">Refreshment facilities nearby</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="requirements" value="spectator_area" class="h-4 w-4 text-primary focus:ring-primary border-border rounded" />
+                                <span class="ml-3 text-text-primary">Spectator seating area</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div class="mb-6">
+                        <label for="additionalNotes" class="block text-sm font-medium text-text-primary mb-2">
+                            Additional Notes or Special Requests
+                        </label>
+                        <textarea id="additionalNotes" name="additionalNotes" rows="4" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-standard bg-surface text-text-primary placeholder-text-secondary resize-none" placeholder="Any specific requirements, scheduling conflicts, or additional information..."></textarea>
+                        <p class="mt-1 text-xs text-text-secondary">Maximum 500 characters</p>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="mb-6">
+                        <label class="flex items-start">
+                            <input type="checkbox" id="termsAccepted" name="termsAccepted" class="h-4 w-4 text-primary focus:ring-primary border-border rounded mt-1" required />
+                            <span class="ml-3 text-sm text-text-primary">
+                                I agree to the tournament rules and regulations, and confirm that all information provided is accurate. I understand that fixture schedules will be automatically generated and distributed.
+                            </span>
+                        </label>
+                        <div id="termsError" class="hidden mt-2 text-sm text-error"></div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between mt-8">
+                        <button type="button" id="backStep3" class="bg-border hover:bg-text-secondary text-text-primary font-semibold py-3 px-6 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-text-secondary focus:ring-offset-2">
+                            <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                            Back to Availability
+                        </button>
+                        <button type="submit" id="submitRegistration" class="bg-success hover:bg-success-600 text-white font-semibold py-3 px-8 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-success focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span id="submitText">Complete Registration</span>
+                            <span id="submitLoader" class="hidden">
+                                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+                                </svg>
+                                Processing...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div class="bg-surface rounded-2xl shadow-floating max-w-md w-full p-8 text-center">
+                <div class="w-16 h-16 bg-success rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-text-primary mb-2">Registration Successful!</h3>
+                <p class="text-text-secondary mb-6">
+                    Your team has been successfully registered for the tournament. You will receive fixture schedules and updates via email.
+                </p>
+                <div class="space-y-3">
+                    <button id="goToDashboard" class="w-full bg-primary hover:bg-primary-600 text-white font-semibold py-3 px-4 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                        Go to Team Dashboard
+                    </button>
+                    <button id="backToLogin" class="w-full bg-border hover:bg-text-secondary text-text-primary font-semibold py-3 px-4 rounded-lg transition-standard focus:outline-none focus:ring-2 focus:ring-text-secondary focus:ring-offset-2">
+                        Back to Login
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript -->
+<script src="../js/team_registration.js"></script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

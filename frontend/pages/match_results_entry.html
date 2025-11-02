@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match Results Entry - Local Match Fixture System</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flocalmatc1675back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-background font-inter">
+    <!-- Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-40">
+        <div class="px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Title -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="inline-flex items-center justify-center w-10 h-10 bg-primary rounded-lg">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-xl font-semibold text-text-primary">Match Results Entry</h1>
+                        <p class="text-sm text-text-secondary">Record Match Outcomes</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="referee_dashboard.html" class="text-text-secondary hover:text-primary transition-standard">Dashboard</a>
+                    <a href="fixture_management.html" class="text-text-secondary hover:text-primary transition-standard">Fixtures</a>
+                    <a href="match_results_entry.html" class="text-primary font-medium border-b-2 border-primary pb-1">Results</a>
+                    <a href="live_standings.html" class="text-text-secondary hover:text-primary transition-standard">Live Standings</a>
+                </nav>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <!-- Status Indicator -->
+                    <div class="hidden sm:flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                        <span class="text-sm text-text-secondary">Live Session</span>
+                    </div>
+
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm font-medium">R</span>
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-medium text-text-primary">Referee</p>
+                            <p class="text-xs text-text-secondary">Match Official</p>
+                        </div>
+                        <button id="backBtn" class="text-text-secondary hover:text-primary transition-standard">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Header Section -->
+        <div class="bg-gradient-to-r from-secondary to-accent text-white">
+            <div class="px-4 sm:px-6 lg:px-8 py-8">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-3xl font-bold mb-2">Match Results Entry</h2>
+                    <p class="text-secondary-100 text-lg">Record comprehensive match data and incidents</p>
+                    <div class="mt-4 text-sm text-secondary-200">
+                        Today: September 22, 2025 • Match Day 8
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Content -->
+        <div class="px-4 sm:px-6 lg:px-8 py-8">
+            <div class="max-w-4xl mx-auto">
+                <!-- Match Selection -->
+                <div class="bg-surface rounded-xl shadow-card border border-border p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Select Match</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Match</label>
+                            <select id="matchSelect" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value>Select a match...</option>
+                                <option value="eagles-vs-thunder">Eagles FC vs Thunder FC</option>
+                                <option value="lions-vs-wolves">Lions United vs Wolves FC</option>
+                                <option value="rangers-vs-united">Rangers FC vs United FC</option>
+                                <option value="city-vs-athletic">City FC vs Athletic FC</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Match Status</label>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="matchStatus" value="ongoing" class="form-radio text-primary" />
+                                    <span class="ml-2 text-sm text-text-primary">Ongoing</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="matchStatus" value="completed" class="form-radio text-primary" checked />
+                                    <span class="ml-2 text-sm text-text-primary">Completed</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Details Form -->
+                <div id="matchDetailsForm" class="space-y-6" style="display: none;">
+                    <!-- Basic Match Info -->
+                    <div class="bg-surface rounded-xl shadow-card border border-border p-6">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4">Match Information</h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Match Details -->
+                            <div class="space-y-4">
+                                <div id="matchHeader" class="bg-primary-50 rounded-lg p-4 text-center">
+                                    <h4 class="text-lg font-bold text-text-primary" id="matchTitle">Eagles FC vs Thunder FC</h4>
+                                    <p class="text-sm text-text-secondary" id="matchInfo">City Stadium • September 22, 2025 • 3:00 PM</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-secondary mb-2">Match Duration (min)</label>
+                                        <input type="number" id="matchDuration" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" value="90" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-text-secondary mb-2">Injury Time (min)</label>
+                                        <input type="number" id="injuryTime" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" value="3" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Score Entry -->
+                            <div class="space-y-4">
+                                <h4 class="font-semibold text-text-primary">Final Score</h4>
+                                <div class="bg-background rounded-lg p-6">
+                                    <div class="flex items-center justify-center space-x-8">
+                                        <div class="text-center">
+                                            <p class="text-sm text-text-secondary mb-2" id="homeTeam">Eagles FC</p>
+                                            <input type="number" id="homeScore" class="w-16 h-16 text-2xl font-bold text-center border-2 border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" min="0" max="20" value="0" />
+                                        </div>
+                                        <div class="text-3xl font-bold text-text-secondary">-</div>
+                                        <div class="text-center">
+                                            <p class="text-sm text-text-secondary mb-2" id="awayTeam">Thunder FC</p>
+                                            <input type="number" id="awayScore" class="w-16 h-16 text-2xl font-bold text-center border-2 border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" min="0" max="20" value="0" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goals Section -->
+                    <div class="bg-surface rounded-xl shadow-card border border-border p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-text-primary">Goal Scorers</h3>
+                            <button id="addGoalBtn" class="inline-flex items-center px-3 py-2 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg transition-standard">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Add Goal
+                            </button>
+                        </div>
+                        <div id="goalsContainer" class="space-y-3">
+                            <!-- Goals will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <!-- Cards Section -->
+                    <div class="bg-surface rounded-xl shadow-card border border-border p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-text-primary">Cards & Incidents</h3>
+                            <div class="space-x-2">
+                                <button id="addYellowCardBtn" class="inline-flex items-center px-3 py-2 border border-warning text-warning hover:bg-warning hover:text-white rounded-lg transition-standard">
+                                    <div class="w-3 h-4 bg-warning rounded-sm mr-2"></div>
+                                    Yellow
+                                </button>
+                                <button id="addRedCardBtn" class="inline-flex items-center px-3 py-2 border border-error text-error hover:bg-error hover:text-white rounded-lg transition-standard">
+                                    <div class="w-3 h-4 bg-error rounded-sm mr-2"></div>
+                                    Red
+                                </button>
+                            </div>
+                        </div>
+                        <div id="cardsContainer" class="space-y-3">
+                            <!-- Cards will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <!-- Substitutions Section -->
+                    <div class="bg-surface rounded-xl shadow-card border border-border p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-text-primary">Substitutions</h3>
+                            <button id="addSubstitutionBtn" class="inline-flex items-center px-3 py-2 border border-accent text-accent hover:bg-accent hover:text-white rounded-lg transition-standard">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                </svg>
+                                Add Sub
+                            </button>
+                        </div>
+                        <div id="substitutionsContainer" class="space-y-3">
+                            <!-- Substitutions will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <!-- Match Notes -->
+                    <div class="bg-surface rounded-xl shadow-card border border-border p-6">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4">Match Notes</h3>
+                        <textarea id="matchNotes" rows="4" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter any additional match notes or incidents..."></textarea>
+                    </div>
+
+                    <!-- Submit Section -->
+                    <div class="bg-surface rounded-xl shadow-card border border-border p-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
+                            <div>
+                                <h3 class="text-lg font-semibold text-text-primary mb-2">Submit Results</h3>
+                                <p class="text-sm text-text-secondary">Review all information before submitting. Results will update live standings.</p>
+                            </div>
+                            <div class="flex space-x-4">
+                                <button id="saveDraftBtn" class="px-6 py-3 border border-border text-text-primary hover:bg-background rounded-lg transition-standard">
+                                    Save Draft
+                                </button>
+                                <button id="submitResultsBtn" class="px-6 py-3 bg-primary text-white hover:bg-primary-600 rounded-lg transition-standard">
+                                    Submit Results
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Goal Entry Modal -->
+    <div id="goalModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-xl shadow-xl max-w-md w-full">
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-text-primary">Add Goal</h3>
+                        <button id="closeGoalModal" class="text-text-secondary hover:text-text-primary">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Team</label>
+                        <select id="goalTeam" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="home">Eagles FC</option>
+                            <option value="away">Thunder FC</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Player</label>
+                        <input type="text" id="goalPlayer" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Player name" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Minute</label>
+                        <input type="number" id="goalMinute" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" min="1" max="120" placeholder="45" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Type</label>
+                        <select id="goalType" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="goal">Regular Goal</option>
+                            <option value="penalty">Penalty</option>
+                            <option value="own-goal">Own Goal</option>
+                            <option value="free-kick">Free Kick</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end space-x-3 mt-6">
+                        <button id="cancelGoal" class="px-4 py-2 border border-border text-text-primary hover:bg-background rounded-lg transition-standard">Cancel</button>
+                        <button id="saveGoal" class="px-4 py-2 bg-primary text-white hover:bg-primary-600 rounded-lg transition-standard">Add Goal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Entry Modal -->
+    <div id="cardModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-xl shadow-xl max-w-md w-full">
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-text-primary" id="cardModalTitle">Add Card</h3>
+                        <button id="closeCardModal" class="text-text-secondary hover:text-text-primary">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Team</label>
+                        <select id="cardTeam" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="home">Eagles FC</option>
+                            <option value="away">Thunder FC</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Player</label>
+                        <input type="text" id="cardPlayer" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Player name" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Minute</label>
+                        <input type="number" id="cardMinute" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" min="1" max="120" placeholder="45" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Reason</label>
+                        <input type="text" id="cardReason" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="e.g., Unsporting behavior" />
+                    </div>
+                    <div class="flex justify-end space-x-3 mt-6">
+                        <button id="cancelCard" class="px-4 py-2 border border-border text-text-primary hover:bg-background rounded-lg transition-standard">Cancel</button>
+                        <button id="saveCard" class="px-4 py-2 bg-primary text-white hover:bg-primary-600 rounded-lg transition-standard">Add Card</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Substitution Entry Modal -->
+    <div id="substitutionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-xl shadow-xl max-w-md w-full">
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-text-primary">Add Substitution</h3>
+                        <button id="closeSubstitutionModal" class="text-text-secondary hover:text-text-primary">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Team</label>
+                        <select id="subTeam" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="home">Eagles FC</option>
+                            <option value="away">Thunder FC</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Player Out</label>
+                        <input type="text" id="subPlayerOut" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Player coming off" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Player In</label>
+                        <input type="text" id="subPlayerIn" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Player coming on" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Minute</label>
+                        <input type="number" id="subMinute" class="w-full border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" min="1" max="120" placeholder="60" />
+                    </div>
+                    <div class="flex justify-end space-x-3 mt-6">
+                        <button id="cancelSubstitution" class="px-4 py-2 border border-border text-text-primary hover:bg-background rounded-lg transition-standard">Cancel</button>
+                        <button id="saveSubstitution" class="px-4 py-2 bg-primary text-white hover:bg-primary-600 rounded-lg transition-standard">Add Substitution</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-border mt-12">
+        <div class="px-4 sm:px-6 lg:px-8 py-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                        <div class="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-text-primary">Match Results Entry</p>
+                            <p class="text-xs text-text-secondary">Official Match Recording System</p>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <p class="text-xs text-text-secondary">© 2025 Local Match Fixture System. All Rights Reserved.</p>
+                        <p class="text-xs text-text-secondary mt-1">Secure data entry for match officials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+<script src="../js/match_results_entry.js"></script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
